@@ -22,3 +22,5 @@ Route::apiResource('tours',ToursController::class);
 Route::get('/tontines/utilisateur/{id_utilisateur}',[TontinesController::class,'tontinesParUtilisateur']);
 // je recupere tout les membres d'une tontine
 Route::get('/membres/tontine/{id_tontine}',[MembresController::class,'getMembreParTontine']);
+Route::get('/tontine/finance/{id_tontine}',[MembresController::class,'suiviFinancement']);
+Route::get('/valider/tour/{id_tour}',[ToursController::class,'validerTour']);

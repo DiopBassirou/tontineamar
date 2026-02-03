@@ -17,12 +17,13 @@ class Paiements extends Model
         'date_versement',
         'mode_paiement'
     ];
+    
     public function tontines()
     {
         return $this->belongsTo(Tontines::class, 'id_tontine');
     }
     public function utilisateur()
     {
-        return $this->belongsTo(User::class, 'id_utilisateur');
+        return $this->belongsTo(Utilisateurs::class, 'id_utilisateur');
     }
 }

@@ -32,13 +32,16 @@ class TontinesController extends Controller
      */
     public function store(StoreTontinesRequest $request)
     {
-        //
+
+        // je recupere l'id de user sur le url et  j'ajoute ca sur les donnes a inserer
+        // $id_user_connecter = $request->route('id_user_connecter');
+        // $request->merge(['id_utilisateur' => $id_user_connecter]);
         $tontines = Tontines::create($request->all());
 
         Membres::create([
             'id_tontine' => $tontines->id,
             'id_utilisateur' => $request->id_utilisateur,
-            'role' => 'gestionnaire',
+            'role' => 'tresorier',
             'position' => 1,
             'date_adhesion' => now(),
             ]);

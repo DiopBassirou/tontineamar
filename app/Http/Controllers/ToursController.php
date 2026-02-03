@@ -25,6 +25,13 @@ class ToursController extends Controller
         //
     }
 
+    public function validerTour($id_tour){
+        //je update le statut tout en faisant execute
+        $tour=Tours::find($id_tour);
+        $tour->statut='execute';
+        $tour->save();
+        return response()->json($tour,201);
+    }
     /**
      * Store a newly created resource in storage.
      */
